@@ -1,0 +1,200 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: flex;
+  justify-content: center;   /* center #root horizontally */
+  align-items: center;       /* center #root vertically */
+  background: #f5f7fb;
+}
+
+/* Root container */
+#root {
+  width: 100%;
+  max-width: 700px;          /* controls card width area */
+}
+
+/* Main app card */
+.app {
+  width: 100%;
+  max-width: 500px;          /* control card width */
+  background: #ffffff;
+  padding: 32px 40px 40px;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  text-align: left;
+}
+
+
+/* Title */
+.title {
+  margin: 0 0 24px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #111827;
+}
+
+/* Add todo section */
+.add-todo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.add-todo input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.add-todo input:focus {
+  border-color: #111827;
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.12);
+}
+
+/* Primary Add button */
+.add-todo button {
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 2px solid #111827;
+  background: #ffffff;
+  color: #111827;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.08s ease,
+    box-shadow 0.15s ease;
+}
+
+.add-todo button:hover {
+  background: #111827;
+  color: #ffffff;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.15);
+  transform: translateY(-1px);
+}
+
+.add-todo button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Todo list */
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Each todo row */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+/* Bullet-style dot on the left (optional) */
+.todo-item::before {
+  content: "•";
+  color: #111827;
+  font-size: 20px;
+  margin-right: 4px;
+}
+
+/* Todo text */
+.todo-item span {
+  flex: 1;
+  font-size: 15px;
+  color: #111827;
+}
+
+/* Status dropdown */
+.todo-item select {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  font-size: 13px;
+  background: #ffffff;
+  outline: none;
+  cursor: pointer;
+}
+.status-select {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  font-size: 13px;
+  background: linear-gradient(135deg, #f9fafb, #eef2ff);
+  color: #111827;
+  cursor: pointer;
+  outline: none;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+
+.status-select:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.25);
+  transform: translateY(-1px);
+}
+
+
+/* Delete button */
+.todo-item button {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: none;
+  background: #111827;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.08s ease,
+    box-shadow 0.15s ease;
+}
+
+.todo-item button:hover {
+  background: #000000;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+  transform: translateY(-1px);
+}
+
+.todo-item button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Small-screen tweaks */
+@media (max-width: 640px) {
+  .app {
+    padding: 24px 18px 28px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .add-todo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .add-todo button {
+    width: 100%;
+  }
+
+  .todo-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
